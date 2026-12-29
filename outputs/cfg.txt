@@ -1,0 +1,6 @@
+B0 [0-4] succ=[] pred=[]
+  0: a = 4
+  1: t1 = a + 2
+  2: b = t1
+  3: print b
+  4: halt

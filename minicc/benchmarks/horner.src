@@ -1,0 +1,1 @@
+x = 3; r = 2; r = r * x + 4; r = r * x + 5; r = r * x + 6; print(r);

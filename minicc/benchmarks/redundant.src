@@ -1,0 +1,1 @@
+a = 7; b = 9; x = a * b; y = a * b; z = x + y; q = z * 1; r = q + 0; print(r);

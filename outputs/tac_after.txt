@@ -1,0 +1,6 @@
+passes [('constprop', True), ('constfold', True)]
+000: a = 4
+001: t1 = 6
+002: b = t1
+003: print b
+004: halt

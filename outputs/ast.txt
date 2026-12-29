@@ -1,0 +1,9 @@
+Program
+  Assign(a)
+    Num(4)
+  Assign(b)
+    Bin(+)
+      Var(a)
+      Num(2)
+  Print
+    Var(b)

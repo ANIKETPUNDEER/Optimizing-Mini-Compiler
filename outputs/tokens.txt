@@ -1,0 +1,16 @@
+1:1 ID a
+1:3 OP =
+1:5 INT 4
+1:6 OP ;
+1:8 ID b
+1:10 OP =
+1:12 ID a
+1:14 OP +
+1:16 INT 2
+1:17 OP ;
+1:19 PRINT print
+1:24 OP (
+1:25 ID b
+1:26 OP )
+1:27 OP ;
+2:1 EOF 

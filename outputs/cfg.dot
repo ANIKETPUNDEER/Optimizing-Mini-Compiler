@@ -1,0 +1,3 @@
+digraph cfg {
+B0 [label="B0\n0-4"];
+}
