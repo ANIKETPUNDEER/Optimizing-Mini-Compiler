@@ -4,12 +4,14 @@ MiniCC is a small integer compiler built for a Compiler Design project. It turns
 
 The project studies a practical compiler question: when several correct optimizations run in sequence, does their order change the resulting program?
 
+For example, on `a = 4; b = a + 2; print(b)`, running `constprop,constfold,constprop,dce` reduces the TAC to `print 6; halt` (2 instructions). Running `dce,constfold,constprop` leaves 5 instructions. Both produce `[6]`; the order changes how much code the passes can remove.
+
 ## What it includes
 
 - A hand-written lexer and recursive-descent parser for assignments, `print`, `if`/`else`, `while`, integer arithmetic, and comparisons.
 - Three-address code generation, basic-block CFG construction, text dumps, and Graphviz DOT export.
 - A virtual machine with truncation-toward-zero integer division and modulo, output capture, instruction counts, and a step limit.
-- Reaching-definitions and liveness dataflow analyses.
+- Reaching-definitions, liveness, and available-copies dataflow analyses.
 - Six reorderable optimization passes:
   - `constfold`: evaluates constant operations and constant branches.
   - `constprop`: propagates integer constants when all reaching definitions agree.
@@ -25,7 +27,7 @@ The experiment exhaustively runs every sequence of the six passes, with repeats 
 
 The best fixed sequence is `algebraic+constprop+constfold+copyprop+constprop+dce`. Its geometric-mean dynamic instruction ratio is 0.75348035 relative to unoptimized programs. Six fixed sequences tie for the best ratio. The best fixed sequence reaches the per-program best dynamic count on 12 of 13 benchmarks; `isqrt` is the exception. The geometric mean of per-program best ratios is 0.74739833.
 
-The human-style fixpoint pipeline `constfold+constprop+copyprop+algebraic+cse+dce` has a ratio of 0.65789298. It repeats passes until no changes remain, so it may run more than six pass steps and is reported separately from the exhaustive length-1-to-6 search. These are instruction counts, not wall-clock timing measurements.
+The repeat-until-no-change pipeline `constfold+constprop+copyprop+algebraic+cse+dce` has a ratio of 0.65789298. It repeats passes until no changes remain, so it may run more than six pass steps and is reported separately from the exhaustive length-1-to-6 search. These are instruction counts, not wall-clock timing measurements.
 
 ## Requirements
 
